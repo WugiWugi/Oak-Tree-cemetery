@@ -1,0 +1,256 @@
+.sidebar {
+    display: flex;
+    width: auto;
+    position: relative;
+    z-index: 50;
+    min-width: 68.3px;
+
+    @media(max-width: 500px) {
+    min-width: 60px;
+    }
+
+    &__navigation {
+        background-color: #3B3B3B;
+        z-index: 2;
+        padding: 30px 10px;
+        position: fixed;
+        top: 0px;
+        bottom: 0px;
+
+        @media(max-width: 500px) {
+            padding: 5px;
+        }
+
+        &-content {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+
+            &-tabs {
+                display: flex;
+                flex-direction: column;
+                gap: 30px;
+
+                &-button {
+                    background: none;
+                    border: none;
+                    cursor: pointer;
+                    border-radius: 10px;
+                    transition: all 0.2s ease-in-out;
+                    display: flex;
+                    flex-direction: column;
+                    justify-content: center;
+                    align-items: center;
+                    width: 50px;
+                    height: 50px;
+
+                    &:hover {
+                        background-color: #FFFFFF33;
+                    }
+
+                    &_active {
+                        background-color: #FFFFFF33;
+                        border: none;
+                    }
+
+                    &-logo {
+                        width: 50px;
+
+                        &:hover {
+                            background-color: #3B3B3B;
+                        }
+                    }
+
+                    &-icon {
+                        width: 30px;
+                    }
+                }
+
+            }
+
+            &-footer {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            &-footer::before {
+                content: "";
+                display: block;
+                width: 70%;
+                height: 1px;
+                background: #FFFFFF33;
+                margin: 0 auto;
+            }
+        }
+    }
+
+    &__workspace {
+        flex: 5;
+        background-color: white;
+        box-shadow: -50px 0px 80px black;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        padding: 20px;
+        justify-content: space-between;
+        opacity: 0;
+        transform: translateX(-100%);
+        transition: all 0.5s ease;
+        position: fixed;
+        top: 0px;
+        bottom: 0px;
+        left: 71px;
+
+        @media(max-width: 500px) {
+            left: 61px;
+        }
+
+        &_active {
+            opacity: 1;
+            transform: translateX(0);
+
+        }
+
+        @media(max-width: 500px) {
+            padding: 10px;
+        }
+
+        &-textcontainer {
+
+            &-title,
+            &-subtitle {
+                color: black;
+                font-weight: 700;
+                font-size: 1.2rem;
+            }
+
+            &-subtitle {
+                font-size: 0.9rem;
+                font-weight: 400;
+            }
+        }
+
+        &-textcontainer::after {
+            content: "";
+            display: block;
+            margin: 20px 0px;
+            height: 1px;
+            background: #00000033;
+        }
+
+        &-buttoncontainer {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+
+            &-button {
+                font-size: 1rem;
+                padding: 0.9em;
+                font-weight: 600;
+                border-radius: 10px;
+                cursor: pointer;
+                color: black;
+                background-color: white;
+                border: 1px solid #00000033;
+                display: flex;
+                justify-content: center;
+                position: relative;
+                font-weight: 500;
+                transition: all 0.2s ease-in-out;
+
+                &:hover {
+                    color: #6243E6;
+                    border-color: #6243E6;
+                }
+
+                @media(max-width: 1632px) {
+                    font-size: 0.9rem;
+                }
+
+                @media(max-width: 1426px) {
+                    font-size: 0.8rem;
+                }
+
+                @media(max-width: 1330px) {
+                    font-size: 0.7rem;
+                }
+
+                &_active {
+                    background-color: #3B3B3B;
+                    color: white;
+                }
+
+                &_active:hover {
+                    background-color: hsl(0, 0%, 23%, 70%);
+                    color: white;
+                    border-color: hsl(0, 0%, 0%, 0%);
+                }
+
+                &:hover,
+                &_active:hover {
+                    box-shadow: 0px 1px 1px hsl(0, 0%, 23%, 20%);
+                }
+            }
+
+
+            &-button::before {
+                position: absolute;
+                left: 15px;
+                top: 15px;
+
+                @media(max-width: 1632px) {
+                    top: 13px;
+                }
+
+                @media(max-width: 1426px) {
+                    top: 10px;
+                    left: 10px;
+                }
+
+                @media(max-width: 1330px) {
+                    top: 8px;
+                    left: 10px;
+                }
+
+
+            }
+
+            &-button:nth-child(1)::before {
+                content: url("../../../assets/icons/Company.svg");
+                filter: invert(0%);
+            }
+
+            &-button:nth-child(2)::before {
+                content: url("../../../assets/icons/Contractor.svg");
+                filter: invert(100%);
+            }
+
+            &-button:nth-child(3)::before {
+                content: url("../../../assets/icons/Account.svg");
+                filter: invert(100%);
+            }
+
+            @media(max-width: 1270px) {
+
+                &-button:nth-child(1)::before,
+                &-button:nth-child(2)::before,
+                &-button:nth-child(3)::before {
+                    content: "";
+                }
+            }
+
+        }
+
+        &-footer {
+            &-text {
+                text-align: center;
+                font-size: 0.9rem;
+                color: hsl(0, 0%, 0%, 30%);
+            }
+        }
+    }
+}

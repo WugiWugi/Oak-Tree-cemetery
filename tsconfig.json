@@ -1,0 +1,47 @@
+{
+  "compilerOptions": {
+
+    "target": "ES2022",                  
+
+    "module": "ESNext",
+
+    "jsx": "react-jsx",                  
+
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "strictFunctionTypes": true,
+    "strictBindCallApply": true,
+    "strictPropertyInitialization": true,
+    "noImplicitThis": true,
+    "alwaysStrict": true,
+
+    "skipLibCheck": true,                
+
+    "forceConsistentCasingInFileNames": true,  
+
+    "esModuleInterop": true,              
+    "allowSyntheticDefaultImports": true,
+
+    "moduleResolution": "node",          
+
+    "baseUrl": "src",
+    "paths": {
+      "@components/*": ["components/*"],
+      "@pages/*": ["pages/*"],
+      "@stores/*": ["stores/*"],
+      "@utils/*": ["utils/*"],
+      "@styles/*": ["styles/*"]
+    },
+
+    "sourceMap": true,                    
+
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+
+    "resolveJsonModule": true
+  },
+
+  "include": ["src"],
+
+  "exclude": ["node_modules", "build"]
+}
